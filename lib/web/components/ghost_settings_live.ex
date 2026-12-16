@@ -14,6 +14,14 @@ defmodule Bonfire.Ghost.Web.GhostSettingsLive do
   """
   use Bonfire.UI.Common.Web, :stateful_component
 
+  Bonfire.Common.Settings.declare_settings_category(:integrations_ghost,
+    name: l("Ghost"),
+    parent: :integrations,
+    link: "/settings/instance/bonfire_ghost",
+    scopes: [:instance],
+    order: 3
+  )
+
   declare_settings_component(l("Ghost"),
     icon: "bi:newspaper",
     description: l("Configure Ghost blog integration and view members"),
